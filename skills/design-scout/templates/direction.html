@@ -9,7 +9,9 @@
 <!--
   这是方向文件的「结构」，不是外观。颜色、字体、材质、主视觉、动效全部按你的方向重做。
   结构按 references/fidelity.md：开场（主视觉 + 仪式）→ 最常用的那一屏 → 第二屏 → 组件页 → 状态页 → 动效页 → 规范小结。
-  检查脚本靠这些标记：data-direction-file、data-signature、data-fallback、data-screen、data-component、data-state、data-spec。
+  检查脚本靠这些标记：data-direction-file、data-signature、data-fallback、data-screen、data-component、data-state、data-spec、data-material。
+  塑料感检查还要求：至少一样真实素材内嵌进文件并写清来源和许可（data-material）；展示字用 @font-face 嵌入开源字体子集（src 用 data:）；
+  毛玻璃不超过 4 处、零偏移发光投影不超过 6 层。本模板没有附带素材和字体，这两项要你自己补上。
 -->
 <style>
 :root{
@@ -76,7 +78,7 @@ td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 <div class="page">
 
 <section class="hero">
-  <canvas id="light" data-signature aria-hidden="true"></canvas>
+  <canvas id="light" data-signature data-material="斜光 · 自己用 Canvas 画的径向光（示例，换成真实素材）· 无版权问题" aria-hidden="true"></canvas>
   <div class="hero-fallback" data-fallback aria-hidden="true"></div>
   <div>
     <div class="label">方向 A · 受光的纸</div>

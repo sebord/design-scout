@@ -17,7 +17,7 @@ English: a skill for AI agents doing UI design. It researches the world's top vi
 
 - **参考要顶尖，要跨行业。**至少三分之二来自 Awwwards、FWA、CSS Design Awards、Apple Design Award、红点、iF 这类评选，或者公认的顶尖工作室，至少覆盖 3 个行业；看了觉得一般的直接剔除。
 - **借技法，不借外观。**每个方向都要有产品自己的隐喻。
-- **做到成品级。**主视觉、颜色和字体系统、材质与光影、动效编排、带全部状态的组件套件、真实内容，一样都不能少。一个方向一个单文件 HTML，加一个总览页；先做一个给人验收质量，再铺开其余的。
+- **做到成品级，不要塑料感。**主视觉、颜色和字体系统、材质与光影、动效编排、带全部状态的组件套件、真实内容，一样都不能少；至少一样真实素材，展示字嵌入开源字体，毛玻璃和发光要克制。一个方向一个单文件 HTML，加一个总览页；先做一个给人验收质量，再铺开其余的。
 - **守住屏幕类型的底线。**工作界面的正文要守可读性，其余都可以推翻。
 
 ## 照着某个网站做
@@ -60,7 +60,7 @@ skills/design-scout/
   references/sources.md           去哪找顶尖参考，怎么跨行业，怎么筛，每个参考记什么
   references/deconstruct.md       拆技法；照着某个站做时的重建流程
   references/dimensions.md        一个好设计由哪 19 个维度决定
-  references/fidelity.md          成品级标准：骨架感的八个症状、每个方向必须有的十样东西
+  references/fidelity.md          成品级标准：骨架感和塑料感的症状、每个方向必须有的十三样东西
   references/directions-spec.md   总览页和方向文件怎么组织
   templates/directions.html       总览页模板
   templates/direction.html        方向文件模板（结构和全部检查标记）

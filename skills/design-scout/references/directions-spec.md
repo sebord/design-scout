@@ -18,7 +18,7 @@
 
 ## 方向文件（`direction-<id>.html`）
 
-从 `templates/direction.html` 开始改，在 `<html>` 上标 `data-direction-file="<id>"`。页面依次是开场（主视觉加仪式时刻）、最常用的那一屏、第二屏、组件页、状态页、动效页、规范小结。具体要求见 `fidelity.md` 第二节。
+从 `templates/direction.html` 开始改，在 `<html>` 上标 `data-direction-file="<id>"`。页面依次是开场（主视觉加仪式时刻）、最常用的那一屏、第二屏、组件页、状态页、动效页、规范小结。具体要求见 `fidelity.md` 第三节。
 
 ## 每个方向必须说清的五件事
 

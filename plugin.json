@@ -1,7 +1,7 @@
 {
   "name": "design-scout",
   "displayName": "design-scout · 跨行业看最好的，做到成品级再给人挑",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "做界面设计前，先去全球顶尖的设计评选、画廊和工作室作品里跨行业找参考，拆出技法，再用产品自己的隐喻做出 3 到 5 个差别明显、达到成品级的方向（主视觉、配色和字体系统、材质、动效编排、带全部状态的组件、真实内容），让人看着选。",
   "repository": "https://github.com/sebord/design-scout",
   "license": "MIT"

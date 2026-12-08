@@ -1,4 +1,4 @@
-// design-scout 方向文件的完成度检查，对应 references/fidelity.md 第二节。
+// design-scout 方向文件的完成度检查，对应 references/fidelity.md 第二、三节。
 // 这些检查只能证明「该有的都有」，证明不了好看。
 import { commonChecks, contrastChecks, readTokens, styleText, visibleText } from './audit-lib.mjs';
 
@@ -11,6 +11,9 @@ const MIN_KEYFRAMES = 4;
 const MIN_SHADOWS = 3;
 const MIN_COMPONENTS = 8;
 const REQUIRED_STATES = ['empty', 'loading', 'error'];
+const MAX_BACKDROP_FILTERS = 4;
+const MAX_GLOW_LAYERS = 6;
+const GLOW_MIN_BLUR_PX = 8;
 const COLOR_VALUE = /^(#[0-9a-f]{3,8}\b|(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color-mix|color)\()/i;
 
 function distinct(values) {
@@ -86,6 +89,41 @@ function motionChecks(html, css) {
   return results;
 }
 
+// 把一条 shadow 的值按顶层逗号拆成多层（括号里的逗号不拆）。
+function shadowLayers(value) {
+  const layers = [];
+  let depth = 0;
+  let current = '';
+  for (const ch of value) {
+    if (ch === '(') depth += 1;
+    if (ch === ')') depth -= 1;
+    if (ch === ',' && depth === 0) {
+      layers.push(current);
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  layers.push(current);
+  return layers;
+}
+
+// 塑料感检查，对应 references/fidelity.md 第二节：真实素材、嵌入字体、毛玻璃和发光的用量。
+function materialChecks(html, css) {
+  const materials = [...html.matchAll(/data-material=["']([^"']+)["']/g)].map((m) => m[1].trim()).filter(Boolean);
+  const results = [[materials.length > 0, `有真实素材并写了来源和许可（data-material，${materials.length} 处）`]];
+  results.push([/@font-face\s*\{[^}]*src\s*:[^}]*url\(\s*["']?data:/i.test(css), '展示字嵌入了开源字体（@font-face 的 src 用 data:）']);
+  const backdrops = (css.match(/(^|[^-])backdrop-filter\s*:/g) ?? []).length;
+  results.push([backdrops <= MAX_BACKDROP_FILTERS, `毛玻璃 ${backdrops} 处（最多 ${MAX_BACKDROP_FILTERS}）`]);
+  const shadowValues = [...css.matchAll(/(box-shadow|text-shadow|--[a-z0-9-]*(?:glow|shadow|sh)[a-z0-9-]*)\s*:\s*([^;}]+)/gi)].map((m) => m[2]);
+  const glows = shadowValues.flatMap(shadowLayers).filter((layer) => {
+    const match = /^\s*(?:inset\s+)?0(?:px)?\s+0(?:px)?\s+(\d+(?:\.\d+)?)px/.exec(layer);
+    return match && Number(match[1]) >= GLOW_MIN_BLUR_PX;
+  }).length;
+  results.push([glows <= MAX_GLOW_LAYERS, `零偏移的发光投影 ${glows} 层（最多 ${MAX_GLOW_LAYERS}）`]);
+  return results;
+}
+
 export function auditDirectionFile(html, id) {
   const css = styleText(html);
   return [
@@ -95,5 +133,6 @@ export function auditDirectionFile(html, id) {
     ...signatureChecks(html),
     ...tokenChecks(css),
     ...motionChecks(html, css),
+    ...materialChecks(html, css),
   ];
 }

@@ -1,6 +1,6 @@
 {
   "name": "design-scout",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Before any UI design work: research the world's top visual design across industries (award winners, curated galleries, leading studios), deconstruct the techniques, and build 3–5 distinct directions to a finished, production-grade standard — signature visual, color and type system, material, choreographed motion, a full component kit with states and real content — so a human picks by looking.",
   "author": { "name": "sebord" },
   "skills": "./skills/"
