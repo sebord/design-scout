@@ -14,6 +14,15 @@ English: a skill for AI agents doing UI design. It researches well-regarded refe
 
 本技能规定了七步：定题、调研、提炼、出方向、自查、让人选、定稿。重点是三条：参考要对口；每个方向都画最常用的那一屏并放真实内容；用 HTML 给人看，不用文字描述风格。
 
+## 照着某个网站做
+
+用户点名「照着这个站做」时，技能不做副本，而是走拆解流程：量出对方的配色、字号、间距和动效，拆出技法，写成手法卡，再用自己产品的隐喻从零重建，最后做差异自查。理由有两个：别人的代码、素材和文案有著作权，外观做到能被认错还可能构成不正当竞争；而且副本永远是别人的风格。详见 `skills/design-scout/references/deconstruct.md`。
+
+```bash
+node skills/design-scout/scripts/extract.mjs https://example.com --out ref     # 需要 Playwright
+node skills/design-scout/scripts/diffcheck.mjs ref/report.json ours/report.json
+```
+
 ## 安装
 
 ```bash
@@ -48,8 +57,11 @@ skills/design-scout/
   references/sources.md           按屏幕类型去哪找参考，每个参考记什么
   references/dimensions.md        一个好设计由哪 19 个维度决定
   references/directions-spec.md   方向 HTML 的内容和技术要求
+  references/deconstruct.md       照着某个站做时的拆解与重建流程
   templates/directions.html       可以直接改的模板（自带一个例子）
   scripts/audit.mjs               检查脚本
+  scripts/extract.mjs             量参考站的设计参数（需要 Playwright）
+  scripts/diffcheck.mjs           差异自查
 rules/AGENTS.md                   可选的常驻规则
 scripts/install.mjs               安装脚本
 ```

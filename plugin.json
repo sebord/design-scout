@@ -1,7 +1,7 @@
 {
   "name": "design-scout",
   "displayName": "design-scout · 先看好的，再给人挑",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "做界面设计前，先调研和产品类别、屏幕类型都对口的优秀作品，再用一个单文件 HTML 给出 3 到 5 个差别明显的方向，每个方向都画最常用的那一屏并放真实内容，让人看着选。",
   "repository": "https://github.com/sebord/design-scout",
   "license": "MIT"

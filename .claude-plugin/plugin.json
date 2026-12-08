@@ -1,6 +1,6 @@
 {
   "name": "design-scout",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Before any UI design work: research well-regarded references matching the product category and screen type, then present 3–5 distinct directions as one self-contained HTML showing the most-used screen with real content, so a human picks by looking.",
   "author": { "name": "sebord" },
   "skills": "./skills/"
