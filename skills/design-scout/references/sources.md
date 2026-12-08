@@ -6,8 +6,8 @@
 
 | 评选 | 去看哪一档 | 适合学什么 |
 |---|---|---|
-| Awwwards（awwwards.com） | 年度网站（Site of the Year）、月度网站、当日最佳（Site of the Day）、开发者奖（Developer Award） | 记忆点、实时渲染、动效编排、交互细节。年度和月度的入围名单比单个奖更有用 |
-| FWA（thefwa.com） | 年度、当日 | 偏实验、偏互动的作品 |
+| Awwwards（awwwards.com） | 年度网站总榜（awwwards.com/websites/sites_of_the_year/）、月度网站、当日最佳（Site of the Day）、开发者奖（Developer Award） | 记忆点、实时渲染、动效编排、交互细节。年度和月度的入围名单比单个奖更有用 |
+| FWA（thefwa.com） | 年度、月度、当日（FWA of the Day） | 偏实验、偏互动、强 WebGL / 叙事的作品 |
 | CSS Design Awards（cssdesignawards.com） | 年度、当日 | 界面细节、排版 |
 | Webby Awards（webbyawards.com） | 各类别获奖和提名 | 跨行业的整体水准 |
 | Apple Design Awards（developer.apple.com/design/awards） | 历年获奖 App | 工作界面和交互的顶尖做法 |
@@ -25,11 +25,36 @@
 | Codrops（tympanus.net/codrops） | 具体技法的教程和示例：着色器、滚动动画、文字效果 |
 | Savee、Cosmos、Are.na | 跨行业的情绪板：海报、包装、建筑、时装、展陈 |
 
-## 三、顶尖工作室的作品集
+## 三、技术与创意开发 Showcase
 
-Lusion、Active Theory、Resn、Immersive Garden、Locomotive、Unseen Studio、14islands、Basement Studio 这类工作室的作品集页面，本身就是顶尖水准，并且会列出他们给各行业做的项目。去他们的作品页里挑和我们需要的技法接近的项目。
+做需要实时渲染、WebGL 着色器、镜头运镜或复杂滚动编排的页面时，除设计评奖页外，直接去创意开发生态的官方精选找标杆：
 
-## 四、刻意跨行业
+| Showcase | 适合找什么 |
+|---|---|
+| Three.js Showcase（threejs.org） | 真正跑在浏览器里的顶尖 3D / PBR 光影 / 粒子与交互场景 |
+| GSAP Showcase（gsap.com/showcase） | 滚动叙事时间线（ScrollTrigger）、字形拆分与顺滑编排 |
+| Codrops（tympanus.net/codrops） | 可直接复现的着色器（GLSL）、视差、文字与交互实验案例 |
+| Framer Gallery（framer.com/gallery） | 高完成度、排版克制且微交互到位的现代商业官网 |
+
+## 四、顶尖工作室的作品集
+
+老牌标杆工作室：Lusion、Active Theory、Resn、Immersive Garden、Locomotive、Unseen Studio、14islands、Basement Studio。
+
+新生代创意开发工作室（近年常出旗舰级代表作）：**OFF+BRAND**（如 `landonorris.com`）、**Abeto**（如 `messenger.abeto.co`）、**Bureaux**（如 `igloo.inc`）、**Studio Freight**、**Obys**、**Cuberto**、**ToyFight**、**Aristide Benoist**。
+
+这类工作室的作品集页面本身就是顶尖水准，并且会列出他们给各行业做的项目。去他们的作品页里挑和我们需要的技法接近的项目。
+
+## 五、批量实拍图墙 + 用户看图拍板
+
+挑出候选网址后，不要只看文字简介或凭记忆拍板，先用脚本批量打开真站、截首屏、探测是否用了 WebGL / GSAP / Lenis 等技术栈并拼成图墙：
+
+```bash
+node $SKILL/scripts/scout-board.mjs --out <目录> <网址1> <网址2> ...
+```
+
+脚本会生成 `board.png`（带 `01..NN` 编号与技术标签的图墙）和 `board.json`（遇防机器人页会如实标成 `blocked`，不会绕过，也不会拖垮其余站点）。在旗舰单页模式（见 `references/flagship-mode.md`）下，先向用户展示 `board.png` 与各站技法一句话拆解，再通过宿主原生选择交互控件让用户直接点选主气质标杆与局部技法标杆。
+
+## 六、刻意跨行业
 
 先问：我们的产品需要什么气质或机制？再去最擅长这件事的行业里找。
 
@@ -42,7 +67,7 @@ Lusion、Active Theory、Resn、Immersive Garden、Locomotive、Unseen Studio、
 | 温度、手作感 | 食品与酒、手工品牌、独立书店、唱片 |
 | 东方气质 | 站酷、优设上的高分作品，以及博物馆的数字展陈 |
 
-## 五、怎么筛：看了「一般」就剔除
+## 七、怎么筛：看了「一般」就剔除
 
 每个打开看过的参考，按下面五条打 1 到 5 分，**平均低于 4 分的剔除**，不管它多对口：
 
@@ -61,7 +86,7 @@ Lusion、Active Theory、Resn、Immersive Garden、Locomotive、Unseen Studio、
 
 Dribbble 和 Behance 上很多是没上线的概念图，可以拿来找情绪，不算顶尖参考。
 
-## 六、每个参考记什么
+## 八、每个参考记什么
 
 ```
 名称和网址：
@@ -78,7 +103,7 @@ Dribbble 和 Behance 上很多是没上线的概念图，可以拿来找情绪�
 
 只读到评选页、没打开作品本身的，要在「怎么看的」里写明，并且不能算进那三分之二。
 
-## 七、界限
+## 九、界限
 
 - 不下载、不复制别人的图片、模型、字标和文案。
 - 不模仿到能让人认错成那个品牌的程度。

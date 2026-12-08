@@ -13,7 +13,10 @@ English: a skill for AI agents doing UI design. It researches the world's top vi
 3. 参考够格，做出来却只是骨架：排了版，没有配色系统、材质、动效和组件状态，看着像半成品。
 4. 只做了首屏，最常用的那一屏没画，放的还是假内容。
 
-本技能规定了八步：定题、调研、拆技法、找隐喻定方向、做成品、自查、让人选、定稿。重点是四条：
+本技能现在支持**双模式**：
+
+- **旗舰单页模式（`flagship`）**：聚焦 1 个核心页面（官网首页、品牌体验页等），先用 `scout-board.mjs` 实拍图墙并由用户通过选项卡片选定标杆，再先造分层真实视觉资产（背景/独立主体/贴图/字体）并确认，最后接入真实前端工程（Vite / Next.js + Three.js / R3F / GSAP / Lenis）用 `audit-live.mjs` 与 `motion.mjs --scroll` 对照标杆迭代至少 2 轮。
+- **多方向单文件模式（`directions`）**：适合工作界面或设计系统选型，保留原八步流程：定题、调研、拆技法、找隐喻定方向、做成品（单文件 HTML）、自查、让人选、定稿。重点是四条：
 
 - **参考要顶尖，要跨行业。**至少三分之二来自 Awwwards、FWA、CSS Design Awards、Apple Design Award、红点、iF 这类评选，或者公认的顶尖工作室，至少覆盖 3 个行业；看了觉得一般的直接剔除。
 - **借技法，不借外观。**每个方向都要有产品自己的隐喻。
@@ -44,10 +47,13 @@ node scripts/install.mjs --dry-run  # 只看会做什么
 代理会先问清或推断产品类别、屏幕类型和底线，然后联网找顶尖参考，最后交付一个目录：`index.html` 总览，加上每个方向一个 `direction-x.html` 成品。
 
 ```bash
-node skills/design-scout/scripts/audit.mjs index.html          # 总览页：定题、方向数量、至少 10 个来源、占位文字、外部资源
-node skills/design-scout/scripts/audit.mjs direction-a.html    # 方向文件：完成度检查（主视觉、组件页、状态、颜色变量、字号、动效、交互状态……）
+node skills/design-scout/scripts/scout-board.mjs --out board https://threejs.org https://landonorris.com  # 批量实拍顶尖站，生成图墙 board.png（需要 Playwright）
+node skills/design-scout/scripts/audit.mjs index.html          # 多方向总览页：定题、方向数量、至少 10 个来源、占位文字、外部资源
+node skills/design-scout/scripts/audit.mjs direction-a.html    # 多方向文件：完成度检查（主视觉、组件页、状态、颜色变量、字号、动效、交互状态……）
+node skills/design-scout/scripts/audit-live.mjs http://localhost:5173 --out live --ref board/shot-01.png  # 旗舰模式真实运行工程验收与并排对照（需要 Playwright）
 node skills/design-scout/scripts/motion.mjs direction-a.html --click '#ritual' --out frames   # 逐帧录动效，拼成一张帧序列图（需要 Playwright）
-node skills/design-scout/scripts/extract.mjs https://example.com --out ref                   # 量参考站的设计参数（需要 Playwright）
+node skills/design-scout/scripts/motion.mjs http://localhost:5173 --scroll auto --out scroll  # 滚动驱动逐帧录屏（需要 Playwright）
+node skills/design-scout/scripts/extract.mjs https://example.com --out ref                   # 量参考站的设计参数、Canvas 占比与媒体资源（需要 Playwright）
 node skills/design-scout/scripts/diffcheck.mjs ref/report.json ours/report.json             # 差异自查
 ```
 
@@ -57,16 +63,19 @@ node skills/design-scout/scripts/diffcheck.mjs ref/report.json ours/report.json 
 skills/design-scout/
   SKILL.md                        入口：八步流程和十条硬规则
   references/brief.md             定题：产品类别、五种屏幕类型和各自的底线
-  references/sources.md           去哪找顶尖参考，怎么跨行业，怎么筛，每个参考记什么
+  references/sources.md           去哪找顶尖参考（含创意开发 Showcase 与新生代工作室），怎么筛，怎么记
+  references/flagship-mode.md     旗舰单页模式：图墙选标杆、先造分层资产、真实工程实拍迭代三道门禁
   references/deconstruct.md       拆技法；照着某个站做时的重建流程
   references/dimensions.md        一个好设计由哪 19 个维度决定
   references/fidelity.md          成品级标准：骨架感和塑料感的症状、每个方向必须有的十三样东西
   references/directions-spec.md   总览页和方向文件怎么组织
   templates/directions.html       总览页模板
   templates/direction.html        方向文件模板（结构和全部检查标记）
-  scripts/audit.mjs               检查脚本入口（audit-lib.mjs、audit-fidelity.mjs）
-  scripts/motion.mjs              逐帧录动效（需要 Playwright）
-  scripts/extract.mjs             量参考站的设计参数（需要 Playwright）
+  scripts/scout-board.mjs         批量实拍顶尖参考站并生成标杆图墙（需要 Playwright）
+  scripts/audit.mjs               多方向单文件检查脚本入口（audit-lib.mjs、audit-fidelity.mjs）
+  scripts/audit-live.mjs          旗舰模式真实运行工程验收与并排标杆对比脚本（需要 Playwright）
+  scripts/motion.mjs              点击或滚动驱动逐帧录动效（需要 Playwright）
+  scripts/extract.mjs             量参考站的设计参数、Canvas 占比与媒体/3D 资源（需要 Playwright）
   scripts/diffcheck.mjs           差异自查
 rules/AGENTS.md                   可选的常驻规则
 scripts/install.mjs               安装脚本

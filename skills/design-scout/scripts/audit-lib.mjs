@@ -71,6 +71,10 @@ export function contrastChecks(tokens, label) {
   return results;
 }
 
+export function hasPlaceholderText(text) {
+  return PLACEHOLDER_PATTERN.exec(String(text ?? ''));
+}
+
 // 每个文件都要过的检查：模板标记、viewport、外部资源、占位文字、减少动效。
 export function commonChecks(html) {
   const results = [];
@@ -78,7 +82,7 @@ export function commonChecks(html) {
   results.push([/<meta[^>]+name=["']viewport["']/i.test(html), '有 viewport 设置，手机上能看']);
   const external = EXTERNAL_RESOURCE_PATTERNS.find((pattern) => pattern.test(html));
   results.push([!external, external ? `不引用外部资源（命中 ${external}）` : '不引用外部资源']);
-  const placeholder = PLACEHOLDER_PATTERN.exec(stripInvisible(html).replace(/<[^>]+>/g, ' '));
+  const placeholder = hasPlaceholderText(stripInvisible(html).replace(/<[^>]+>/g, ' '));
   results.push([!placeholder, placeholder ? `没有占位文字（发现「${placeholder[0]}」）` : '没有占位文字']);
   const hasMotion = /@keyframes|transition\s*:|animation\s*:/.test(html);
   if (hasMotion) results.push([/prefers-reduced-motion/.test(html), '有动效，并照顾了「减少动态效果」的系统设置']);
