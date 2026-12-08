@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" data-direction-file="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 模板标记。换成本产品的内容后删掉，否则检查脚本不放行。 -->
+<meta name="design-scout-template" content="example">
+<title>方向 A · 受光的纸（模板自带的例子：读书笔记应用）</title>
+<!--
+  这是方向文件的「结构」，不是外观。颜色、字体、材质、主视觉、动效全部按你的方向重做。
+  结构按 references/fidelity.md：开场（主视觉 + 仪式）→ 最常用的那一屏 → 第二屏 → 组件页 → 状态页 → 动效页 → 规范小结。
+  检查脚本靠这些标记：data-direction-file、data-signature、data-fallback、data-screen、data-component、data-state、data-spec。
+-->
+<style>
+:root{
+  /* 底 3 层 */ --bg:#f3ede2; --surface:#faf6ee; --surface-2:#ffffff;
+  /* 字 3 档 */ --ink:#26221d; --ink-2:#4a433a; --muted:#6e6556;
+  /* 线 2 档 */ --line:#e2d8c6; --line-2:#cdbfa6;
+  /* 强调色及其变化（只给需要决定的地方） */ --accent:#b2452f; --accent-hover:#c4533b; --accent-press:#953824; --accent-soft:rgba(178,69,47,.1); --on-accent:#fff8f0;
+  /* 语义色 */ --ok:#3f8a5a; --warn:#b7791f; --danger:#b23a2e; --info:#3b6fb0;
+  /* 光 */ --light:rgba(255,236,196,.55);
+  --font-text:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  --font-ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"SF Mono","JetBrains Mono",Menlo,monospace;
+  --fs-11:11px; --fs-13:13px; --fs-15:15px; --fs-17:17px; --fs-22:22px; --fs-36:36px; --fs-display:clamp(48px,7vw,96px);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px; --s7:64px;
+  --r-1:4px; --r-2:8px; --r-3:14px;
+  --sh-1:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,40,10,.12);
+  --sh-2:0 10px 24px -14px rgba(60,40,10,.35);
+  --sh-3:0 30px 60px -30px rgba(60,40,10,.45);
+  --dur-1:120ms; --dur-2:220ms; --dur-3:420ms; --dur-4:900ms;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-inout:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-15)/1.7 var(--font-ui)}
+.page{width:min(1200px,100% - 48px);margin:0 auto}
+section{padding:var(--s7) 0}
+h2{font:600 var(--fs-22)/1.3 var(--font-text);margin:0 0 var(--s5)}
+/* 主视觉：一张受光的纸，光跟着鼠标走 */
+.hero{position:relative;min-height:80vh;display:grid;align-items:center}
+#light{position:absolute;inset:0;width:100%;height:100%}
+.hero-fallback{position:absolute;inset:0;display:none;background:radial-gradient(circle at 70% 30%,var(--light),transparent 60%)}
+.no-canvas .hero-fallback{display:block}
+.hero h1{position:relative;font:900 var(--fs-display)/1 var(--font-text);margin:0;animation:rise var(--dur-4) var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 按钮的全部状态 */
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r-2);border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);font:500 var(--fs-13)/1 var(--font-ui);cursor:pointer;box-shadow:var(--sh-1);
+  transition:transform var(--dur-1) var(--ease-out),background-color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out)}
+.btn:hover,.btn.is-hover{border-color:var(--muted)}
+.btn:active,.btn.is-active{transform:scale(.97)}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn--main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn--main:hover,.btn--main.is-hover{background:var(--accent-hover)}
+.btn--main:active,.btn--main.is-active{background:var(--accent-press)}
+.btn[aria-busy="true"]{opacity:.7;pointer-events:none}
+.btn[aria-busy="true"]::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-3);padding:var(--s5);box-shadow:var(--sh-2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--s4)}
+.input{height:40px;padding:0 12px;border-radius:var(--r-2);border:1px solid var(--line-2);background:var(--surface-2);font:var(--fs-15)/1 var(--font-text);transition:border-color var(--dur-2) var(--ease-out)}
+.input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.toast{animation:toast var(--dur-3) var(--ease-out) both}
+@keyframes toast{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pulse{animation:pulse 1.6s var(--ease-inout) infinite}
+@keyframes pulse{50%{opacity:.4}}
+.prose p{font:var(--fs-17)/2 var(--font-text);max-width:36em;margin:0 0 1em}
+.label{font:var(--fs-11)/1 var(--font-mono);letter-spacing:.1em;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-13)}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.big{font-size:var(--fs-36)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="hero">
+  <canvas id="light" data-signature aria-hidden="true"></canvas>
+  <div class="hero-fallback" data-fallback aria-hidden="true"></div>
+  <div>
+    <div class="label">方向 A · 受光的纸</div>
+    <h1>读书人的书桌</h1>
+    <p>隐喻：台灯斜照在笔记卡上。学了：某腕表站的受光、某出版社站的字号反差。代价：受光用 Canvas，低配机器上关掉。</p>
+    <button class="btn btn--main" type="button" id="ritual">翻开今天的书（仪式）</button>
+  </div>
+</section>
+
+<section data-screen="primary">
+  <h2>最常用的一屏 · 笔记编辑</h2>
+  <div class="card prose">
+    <div class="label">《乡土中国》第三章 · 读到第 41 页</div>
+    <p>西洋的社会有些像我们在田里捆柴，几根稻草束成一把，几把束成一扎，几扎束成一捆，几捆束成一挑。每一根柴在整个挑里都属于一定的捆、扎、把。</p>
+    <p>我们的格局不是一捆一捆扎清楚的柴，而是好像把一块石头丢在水面上所发生的一圈圈推出去的波纹。每个人都是他社会影响所推出去的圈子的中心。被圈子的波纹所推及的就发生联系。</p>
+    <p>我的想法：这解释了为什么「自己人」的边界可以伸缩。想找一个身边的例子补在这里，比如春节回家时亲戚之间的远近，比如同事里谁算「自己人」。</p>
+    <p>下一条想记的：第四章「维系着私人的道德」里说，在差序格局里，社会关系是逐渐从一个一个人推出去的，是私人联系的增加，社会范围是一根根私人联系所构成的网络。</p>
+    <button class="btn btn--main" type="button">存下这条</button>
+  </div>
+</section>
+
+<section data-screen="secondary">
+  <h2>第二屏 · 书目</h2>
+  <div class="grid">
+    <div class="card"><b>乡土中国</b><div class="label">12 条笔记</div></div>
+    <div class="card"><b>万历十五年</b><div class="label">31 条笔记</div></div>
+    <div class="card"><b>枪炮、病菌与钢铁</b><div class="label">8 条笔记</div></div>
+  </div>
+</section>
+
+<section data-screen="components">
+  <h2>组件页 · 每个组件的全部状态</h2>
+  <div class="grid">
+    <div class="card" data-component="button"><div class="label">按钮</div><button class="btn btn--main" type="button">默认</button> <button class="btn btn--main is-hover" type="button">悬停</button> <button class="btn btn--main is-active" type="button">按下</button> <button class="btn btn--main is-focus" type="button">焦点</button> <button class="btn btn--main" type="button" disabled>禁用</button> <button class="btn btn--main" type="button" aria-busy="true">加载</button></div>
+    <div class="card" data-component="input"><div class="label">输入框</div><input class="input" value="乡土中国" aria-label="书名"></div>
+    <div class="card" data-component="tabs"><div class="label">标签页</div>……</div>
+    <div class="card" data-component="menu"><div class="label">菜单</div>……</div>
+    <div class="card" data-component="tooltip"><div class="label">提示气泡</div>……</div>
+    <div class="card" data-component="toast"><div class="label">通知</div><div class="toast">已存下</div></div>
+    <div class="card" data-component="dialog"><div class="label">对话框</div>……</div>
+    <div class="card" data-component="card"><div class="label">卡片</div>……</div>
+    <div class="card" data-component="progress"><div class="label">进度</div>……</div>
+  </div>
+</section>
+
+<section>
+  <h2>状态页</h2>
+  <div class="grid">
+    <div class="card" data-state="empty"><b>还没有笔记</b><p>读到哪里想记，就点「记一条」。</p></div>
+    <div class="card" data-state="loading" aria-busy="true"><b class="pulse">正在整理这本书的笔记</b></div>
+    <div class="card" data-state="error"><b>没存上</b><p>网络断了，这条笔记留在本机，恢复后自动再存。</p><button class="btn" type="button">再试一次</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>动效页</h2>
+  <p>每个动效一个「播放」按钮，旁边写时长和缓动：进场 900ms --ease-out；按下 120ms；悬停 220ms；通知 420ms；仪式……</p>
+</section>
+
+<section data-spec>
+  <h2>规范小结</h2>
+  <table><tr><th>颜色</th><td>……</td></tr><tr><th>字体与字号</th><td>……</td></tr><tr><th>间距、圆角、阴影</th><td>……</td></tr><tr><th>动效</th><td>……</td></tr></table>
+</section>
+</div>
+<script>
+(function () {
+  var canvas = document.getElementById('light');
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!ctx) { document.documentElement.classList.add('no-canvas'); return; }
+  var mouse = [0.7, 0.3], running = true;
+  function size() { var r = canvas.getBoundingClientRect(); canvas.width = r.width * Math.min(devicePixelRatio || 1, 2); canvas.height = r.height * Math.min(devicePixelRatio || 1, 2); }
+  function draw() {
+    if (!running) return;
+    var g = ctx.createRadialGradient(canvas.width * mouse[0], canvas.height * mouse[1], 0, canvas.width * mouse[0], canvas.height * mouse[1], canvas.width * 0.6);
+    g.addColorStop(0, 'rgba(255,236,196,.55)'); g.addColorStop(1, 'rgba(255,236,196,0)');
+    ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); draw();
+  window.addEventListener('resize', size);
+  window.addEventListener('pointermove', function (e) { mouse = [e.clientX / innerWidth, e.clientY / innerHeight]; });
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running && !reduce) requestAnimationFrame(draw); });
+})();
+</script>
+</body>
+</html>

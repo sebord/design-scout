@@ -5,62 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- 下面这一行是模板标记。换成本产品的内容后把它删掉，否则检查脚本不放行。 -->
 <meta name="design-scout-template" content="example">
-<title>设计方向 · 读书笔记应用（模板自带的例子）</title>
+<title>设计方向总览 · 读书笔记应用（模板自带的例子）</title>
 <style>
-/* 页面外壳：不属于任何方向 */
+/* 总览页只负责「让人看清有哪几个方向、从哪借来、去哪打开」。每个方向的成品在各自的 direction-x.html 里。 */
+:root{--bg:#f5f4f0;--card:#ffffff;--ink:#14161b;--muted:#5b6470;--line:#dedad2;--accent:#14161b}
 *{box-sizing:border-box}
-body{margin:0;background:#eeece8;color:#1b1d21;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:16px}
-h1{font-size:20px;margin:4px 0 4px}
-.lead{color:#5b6470;font-size:14px;margin:0 0 12px}
-.tabs{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-bottom:8px}
-.tab{border:1px solid #d9d6cf;background:#fff;color:#5b6470;padding:6px 13px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
-.tab[aria-selected="true"]{background:#1b1d21;border-color:#1b1d21;color:#fff}
-.panel{display:none;background:#fff;border:1px solid #d9d6cf;border-radius:10px;padding:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:4px 0}
+.lead{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:60em}
+.tabs{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-bottom:10px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;transition:background-color .16s ease-out,color .16s ease-out}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 .panel.on{display:block}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid #e6e3dc}
-th{color:#5b6470;font-weight:600}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
 .tw{overflow-x:auto}
-.meta{font-size:13px;color:#5b6470;margin:0 0 12px}
-.meta b{color:#1b1d21}
-
-/* 每个方向的颜色和字体变量：检查脚本靠 --bg 和 --ink 算对比度 */
-[data-direction="a"]{ --bg:#f6f1e7; --ink:#2a2622; --muted:#6e6659; --accent:#b23a2e; --line:#ddd5c5; --font:"Songti SC","Noto Serif SC","SimSun",serif; --radius:2px; --gap:22px; }
-[data-direction="b"]{ --bg:#f4f5f7; --ink:#15181d; --muted:#5b6470; --accent:#2f6fed; --line:#d5d9e0; --font:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; --radius:8px; --gap:12px; }
-[data-direction="c"]{ --bg:#14161a; --ink:#e6e2d8; --muted:#9aa0a8; --accent:#e8b04a; --line:#2b2f36; --font:"Songti SC","Noto Serif SC","SimSun",serif; --radius:4px; --gap:18px; }
-
-/* 方向内部共用的骨架，全部从变量取值 */
-.screens{display:grid;grid-template-columns:3fr 2fr;gap:14px}
-@media(max-width:820px){.screens{grid-template-columns:1fr}}
-.screen{background:var(--bg);color:var(--ink);font-family:var(--font);border:1px solid var(--line);border-radius:var(--radius);padding:calc(var(--gap) + 4px);min-width:0}
-.screen__tag{font:12px/1.4 -apple-system,"PingFang SC",sans-serif;color:var(--muted);margin-bottom:var(--gap)}
-.screen h2{font-size:22px;line-height:1.35;margin:0 0 6px}
-.screen .by{color:var(--muted);font-size:13px;margin-bottom:var(--gap)}
-.screen p{margin:0 0 var(--gap);max-width:34em}
-.screen mark{background:none;color:inherit;border-bottom:2px solid var(--accent)}
-.note{border-left:2px solid var(--accent);padding-left:10px;color:var(--muted);font-size:14px}
-.item{display:flex;justify-content:space-between;gap:10px;padding:var(--gap) 0;border-top:1px solid var(--line);font-size:14px}
-.item span:last-child{color:var(--muted);white-space:nowrap}
-.btn{display:inline-block;margin-top:var(--gap);padding:7px 14px;border-radius:var(--radius);border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:transform .18s ease-out,background-color .18s ease-out}
-.btn:hover{transform:translateY(-1px)}
-.btn--main{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.saved{opacity:0;transition:opacity .22s ease-out;color:var(--muted);font-size:13px;margin-left:8px}
-.saved.on{opacity:1}
-@media (prefers-reduced-motion: reduce){.btn,.saved{transition:none}.btn:hover{transform:none}}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ref{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.ref b{display:block;font-size:14px}
+.ref .who{color:var(--muted);font-size:12px}
+.ref .score{font:12px Menlo,monospace;color:var(--muted);margin-top:6px}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.dir{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease-out}
+.dir:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
+.dir .thumb{height:150px}
+.dir .body{padding:14px;font-size:13.5px}
+.dir .body b{font-size:16px;display:block;margin-bottom:4px}
+.dir .body p{margin:0 0 6px;color:var(--muted)}
+.dir .open{margin-top:auto;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+@media (prefers-reduced-motion: reduce){.tab,.dir{transition:none}.dir:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>设计方向：读书笔记应用</h1>
-<p class="lead">看了 6 个参考，整理出 3 个方向。请在「方向」页签里看着选，可以混搭。</p>
+<h1>设计方向总览：读书笔记应用</h1>
+<p class="lead">看了 12 个顶尖参考（6 个行业），留下 7 个，整理出 3 个方向。每个方向都是一个独立的成品文件，点「打开成品」看，可以混搭。</p>
 
 <div class="tabs" role="tablist">
   <button class="tab" type="button" data-tab="brief" aria-selected="true">定题</button>
   <button class="tab" type="button" data-tab="research" aria-selected="false">调研</button>
-  <button class="tab" type="button" data-tab="a" aria-selected="false">方向 A · 纸页</button>
-  <button class="tab" type="button" data-tab="b" aria-selected="false">方向 B · 工具</button>
-  <button class="tab" type="button" data-tab="c" aria-selected="false">方向 C · 夜读</button>
+  <button class="tab" type="button" data-tab="dirs" aria-selected="false">方向</button>
   <button class="tab" type="button" data-tab="compare" aria-selected="false">对比</button>
   <button class="tab" type="button" data-tab="sources" aria-selected="false">来源</button>
 </div>
@@ -72,105 +60,43 @@ th{color:#5b6470;font-weight:600}
     <tr><th>使用时长</th><td>每次二十分钟到一小时，每周几次</td></tr>
     <tr><th>平台</th><td>桌面端，窗口最窄 900 像素</td></tr>
     <tr><th>约束</th><td>用户原话：「不要像后台管理系统」「字要舒服」</td></tr>
+    <tr><th>底线</th><td>笔记正文 16 号以上、行宽 30 到 40 个汉字、对比度 4.5 以上；其余都可以推翻</td></tr>
   </table></div>
 </section>
 
 <section class="panel" data-panel="research">
-  <p><b>共同点：</b>好的写作和阅读工具都把正文放在版心中间，行宽控制在三十几个汉字；界面上的颜色很少，强调色只出现在需要注意的地方；工具栏在不用时会退到一边。</p>
-  <p><b>分歧：</b>一派做成纸，靠字体和留白；一派做成工具，靠密度和快捷操作；还有一派专门照顾夜里读写。下面三个方向各取一派。</p>
-</section>
-
-<section class="panel" data-panel="a" data-direction="a">
-  <p class="meta"><b>纸页。</b>像在一本排得很好的书上做批注。适合把读书当成一件安静的事的人。<br><b>学了谁：</b>参考 1、参考 4 的版心和衬线字体；参考 2 的批注画法。<b>代价：</b>信息密度低，同屏只能看一条笔记。</p>
-  <div class="screens">
-    <div class="screen" data-screen="primary">
-      <div class="screen__tag">最常用的一屏 · 笔记编辑</div>
-      <h2>《乡土中国》第三章：差序格局</h2>
-      <div class="by">费孝通 · 读到第 41 页 · 上次修改 昨天 22:10</div>
-      <p>西洋的社会有些像我们在田里捆柴，几根稻草束成一把，几把束成一扎，几扎束成一捆，几捆束成一挑。每一根柴在整个挑里都属于一定的捆、扎、把。</p>
-      <p>我们的格局不是一捆一捆扎清楚的柴，而是好像<mark>把一块石头丢在水面上所发生的一圈圈推出去的波纹</mark>。每个人都是他社会影响所推出去的圈子的中心。</p>
-      <p class="note">我的想法：这解释了为什么「自己人」的边界可以伸缩。想找一个身边的例子补在这里。</p>
-      <button class="btn btn--main" type="button" data-save>存下这条</button><span class="saved">已存下</span>
-    </div>
-    <div class="screen" data-screen="secondary">
-      <div class="screen__tag">第二屏 · 书目</div>
-      <div class="item"><span>乡土中国</span><span>12 条笔记</span></div>
-      <div class="item"><span>万历十五年</span><span>31 条笔记</span></div>
-      <div class="item"><span>枪炮、病菌与钢铁</span><span>8 条笔记</span></div>
-      <div class="item"><span>被讨厌的勇气</span><span>还没有笔记</span></div>
-      <button class="btn" type="button">添一本书</button>
-    </div>
+  <p><b>留下的顶尖参考</b>（缩略是自己画的示意，不放对方截图；五项打分见 sources.md）</p>
+  <div class="refs">
+    <div class="ref"><b>参考 1 · 腕表品牌产品页</b><span class="who">某评选年度网站 · 腕表</span><p>表盘在滚动中缓慢转动，金属反光跟着鼠标走。可借：笔记卡的纸面受光。</p><div class="score">出身 5 · 记忆点 5 · 技法 5 · 细节 4 · 可借 4</div></div>
+    <div class="ref"><b>参考 2 · 独立出版社网站</b><span class="who">某画廊精选 · 出版</span><p>巨号衬线书名和极小的等宽注释并排，页边留白很大。可借：书目页的字号反差。</p><div class="score">出身 4 · 记忆点 4 · 技法 4 · 细节 5 · 可借 5</div></div>
+    <div class="ref"><b>参考 3 · 博物馆数字展</b><span class="who">某评选当日最佳 · 博物馆</span><p>展品在暗场里被一束光照亮，说明文字像展签一样贴在旁边。可借：划线摘录的展签式批注。</p><div class="score">出身 5 · 记忆点 5 · 技法 4 · 细节 4 · 可借 4</div></div>
   </div>
+  <p style="margin-top:14px"><b>手法卡</b>：每张写四行——它做了什么；为什么有效；放进我们的产品对应哪个场景；我们会怎样做得不同。</p>
 </section>
 
-<section class="panel" data-panel="b" data-direction="b">
-  <p class="meta"><b>工具。</b>像一个顺手的效率软件，同屏信息多，操作快。适合一边读一边大量摘录的人。<br><b>学了谁：</b>参考 3、参考 5 的密度和无衬线字体；参考 6 的强调色用法。<b>代价：</b>不够有读书的气氛，容易显得像后台。</p>
-  <div class="screens">
-    <div class="screen" data-screen="primary">
-      <div class="screen__tag">最常用的一屏 · 笔记编辑</div>
-      <h2>《乡土中国》第三章：差序格局</h2>
-      <div class="by">费孝通 · 读到第 41 页 · 上次修改 昨天 22:10</div>
-      <p>西洋的社会有些像我们在田里捆柴，几根稻草束成一把，几把束成一扎，几扎束成一捆，几捆束成一挑。每一根柴在整个挑里都属于一定的捆、扎、把。</p>
-      <p>我们的格局不是一捆一捆扎清楚的柴，而是好像<mark>把一块石头丢在水面上所发生的一圈圈推出去的波纹</mark>。每个人都是他社会影响所推出去的圈子的中心。</p>
-      <p class="note">我的想法：这解释了为什么「自己人」的边界可以伸缩。想找一个身边的例子补在这里。</p>
-      <button class="btn btn--main" type="button" data-save>存下这条</button><span class="saved">已存下</span>
-    </div>
-    <div class="screen" data-screen="secondary">
-      <div class="screen__tag">第二屏 · 书目</div>
-      <div class="item"><span>乡土中国</span><span>12 条笔记</span></div>
-      <div class="item"><span>万历十五年</span><span>31 条笔记</span></div>
-      <div class="item"><span>枪炮、病菌与钢铁</span><span>8 条笔记</span></div>
-      <div class="item"><span>被讨厌的勇气</span><span>还没有笔记</span></div>
-      <button class="btn" type="button">添一本书</button>
-    </div>
-  </div>
-</section>
-
-<section class="panel" data-panel="c" data-direction="c">
-  <p class="meta"><b>夜读。</b>深色底，暖色的字，只有一个琥珀色的强调。适合睡前读写的人。<br><b>学了谁：</b>参考 2 的深色配色；参考 4 的字体。<b>代价：</b>白天在亮的环境里不如浅色清楚，需要另配一套浅色。</p>
-  <div class="screens">
-    <div class="screen" data-screen="primary">
-      <div class="screen__tag">最常用的一屏 · 笔记编辑</div>
-      <h2>《乡土中国》第三章：差序格局</h2>
-      <div class="by">费孝通 · 读到第 41 页 · 上次修改 昨天 22:10</div>
-      <p>西洋的社会有些像我们在田里捆柴，几根稻草束成一把，几把束成一扎，几扎束成一捆，几捆束成一挑。每一根柴在整个挑里都属于一定的捆、扎、把。</p>
-      <p>我们的格局不是一捆一捆扎清楚的柴，而是好像<mark>把一块石头丢在水面上所发生的一圈圈推出去的波纹</mark>。每个人都是他社会影响所推出去的圈子的中心。</p>
-      <p class="note">我的想法：这解释了为什么「自己人」的边界可以伸缩。想找一个身边的例子补在这里。</p>
-      <button class="btn btn--main" type="button" data-save>存下这条</button><span class="saved">已存下</span>
-    </div>
-    <div class="screen" data-screen="secondary">
-      <div class="screen__tag">第二屏 · 书目</div>
-      <div class="item"><span>乡土中国</span><span>12 条笔记</span></div>
-      <div class="item"><span>万历十五年</span><span>31 条笔记</span></div>
-      <div class="item"><span>枪炮、病菌与钢铁</span><span>8 条笔记</span></div>
-      <div class="item"><span>被讨厌的勇气</span><span>还没有笔记</span></div>
-      <button class="btn" type="button">添一本书</button>
-    </div>
+<section class="panel" data-panel="dirs">
+  <div class="dirs">
+    <a class="dir" data-direction-link="a" href="direction-a.html"><div class="thumb" style="background:linear-gradient(135deg,#f6f1e7,#e8dcc6)"></div><div class="body"><b>A · 受光的纸</b><p>隐喻：读书人的书桌，台灯斜照在笔记卡上。</p><p>学了：参考 1 的受光、参考 2 的字号反差。</p><p>代价：受光要用着色器，低配机器上关掉。</p></div><span class="open">打开成品 →</span></a>
+    <a class="dir" data-direction-link="b" href="direction-b.html"><div class="thumb" style="background:linear-gradient(135deg,#14161a,#2b2f36)"></div><div class="body"><b>B · 展签</b><p>隐喻：自己的私人展馆，每条摘录是一件展品。</p><p>学了：参考 3 的暗场打光和展签。</p><p>代价：深色要另配浅色版。</p></div><span class="open">打开成品 →</span></a>
+    <a class="dir" data-direction-link="c" href="direction-c.html"><div class="thumb" style="background:linear-gradient(135deg,#f4f5f7,#cfd6e4)"></div><div class="body"><b>C · 排印</b><p>隐喻：一本自己排的小书。</p><p>学了：参考 2 的版式。</p><p>代价：字体子集要嵌进文件。</p></div><span class="open">打开成品 →</span></a>
   </div>
 </section>
 
 <section class="panel" data-panel="compare">
   <div class="tw"><table>
-    <tr><th>维度</th><th>A 纸页</th><th>B 工具</th><th>C 夜读</th></tr>
-    <tr><td>材质</td><td>暖色纸，细线，几乎无圆角</td><td>冷灰平面，圆角卡片</td><td>深色底，暖色字</td></tr>
-    <tr><td>字体</td><td>衬线</td><td>无衬线</td><td>衬线</td></tr>
-    <tr><td>密度</td><td>疏</td><td>密</td><td>中</td></tr>
-    <tr><td>强调色</td><td>朱红，只给主按钮和划线</td><td>蓝，给主按钮和划线</td><td>琥珀，同上</td></tr>
-    <tr><td>动效</td><td>180 毫秒，轻</td><td>180 毫秒，轻</td><td>180 毫秒，轻</td></tr>
-    <tr><td>实现代价</td><td>低</td><td>低</td><td>中，要另配浅色</td></tr>
+    <tr><th>维度</th><th>A 受光的纸</th><th>B 展签</th><th>C 排印</th></tr>
+    <tr><td>主视觉技术</td><td>着色器模拟斜光</td><td>暗场聚光（径向渐变 + 噪点）</td><td>排版本身</td></tr>
+    <tr><td>材质</td><td>暖纸、纤维纹</td><td>暗墙、亚光</td><td>冷白纸、无纹</td></tr>
+    <tr><td>字的角色</td><td>克制的宋体</td><td>展签式小字</td><td>巨号衬线当主角</td></tr>
+    <tr><td>动效性格</td><td>轻柔，光跟着鼠标慢慢移</td><td>有戏，展品逐个被点亮</td><td>精密，字逐行落位</td></tr>
   </table></div>
 </section>
 
 <section class="panel" data-panel="sources" data-sources>
-  <p class="meta">每个参考都要写：网址、它是什么、看到了什么、怎么看的（截图、读页面内容，或只看了摘要）。下面六条是格式示意，换成你实际看过的。</p>
+  <p>每个参考都要写：网址、出身（哪个评选哪一档 / 工作室 / 画廊）、行业、看到了什么、怎么看的。至少 10 个网址。下面是格式示意，换成你实际看过的。</p>
   <div class="tw"><table>
-    <tr><th>参考</th><th>它是什么</th><th>看到了什么</th><th>怎么看的</th></tr>
-    <tr><td><a href="https://example.com/1">参考 1</a></td><td>写作工具 · 编辑页</td><td>版心居中，行宽约 34 个汉字，工具栏在不打字时淡出</td><td>截图</td></tr>
-    <tr><td><a href="https://example.com/2">参考 2</a></td><td>阅读器 · 阅读页</td><td>深色模式用暖灰字，不用纯白；批注画在页边</td><td>截图</td></tr>
-    <tr><td><a href="https://example.com/3">参考 3</a></td><td>笔记工具 · 列表页</td><td>三栏，列表项一行一条，右侧预览</td><td>读页面内容</td></tr>
-    <tr><td><a href="https://example.com/4">参考 4</a></td><td>出版物网站 · 文章页</td><td>衬线正文，标题和正文字号比约 1.5</td><td>截图</td></tr>
-    <tr><td><a href="https://example.com/5">参考 5</a></td><td>项目管理工具 · 详情页</td><td>无衬线，行距紧，键盘操作提示常驻</td><td>截图</td></tr>
-    <tr><td><a href="https://example.com/6">参考 6</a></td><td>设计规范文档</td><td>强调色只用于主操作和链接</td><td>读页面内容</td></tr>
+    <tr><th>参考</th><th>出身</th><th>行业</th><th>看到了什么</th><th>怎么看的</th></tr>
+    <tr><td><a href="https://example.com/1">参考 1</a></td><td>某评选年度网站</td><td>腕表</td><td>表盘随滚动转动，金属反光跟鼠标</td><td>截图 + 录屏</td></tr>
   </table></div>
 </section>
 </div>
@@ -182,13 +108,6 @@ th{color:#5b6470;font-weight:600}
     tab.addEventListener('click', function () {
       tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
       panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === tab.getAttribute('data-tab')); });
-    });
-  });
-  [].slice.call(document.querySelectorAll('[data-save]')).forEach(function (button) {
-    button.addEventListener('click', function () {
-      var saved = button.nextElementSibling;
-      saved.classList.add('on');
-      setTimeout(function () { saved.classList.remove('on'); }, 1400);
     });
   });
 })();

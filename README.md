@@ -1,27 +1,28 @@
-# design-scout · 先看好的，再给人挑
+# design-scout · 跨行业看最好的，做到成品级再给人挑
 
-给 AI 代理用的技能：做界面设计之前，先去看对口的好作品，再把几个方向画出来让人选。
+给 AI 代理用的技能：做界面设计之前，先去全球顶尖的设计作品里跨行业找参考，拆出它们为什么好，再用产品自己的隐喻做出几个成品级的方向，让人看着选。
 
-English: a skill for AI agents doing UI design. It researches well-regarded references that match both the product category and the screen type, extracts what makes them work, and presents 3–5 clearly different directions as one self-contained HTML file showing the product's most-used screen with real content.
+English: a skill for AI agents doing UI design. It researches the world's top visual design across industries — award winners, curated galleries and leading studios — deconstructs the techniques that make them exceptional, finds the product's own metaphor, and builds 3–5 clearly different directions to a finished, production-grade standard (signature visual, color and type system, material, choreographed motion, a complete component kit with states, real content), so a human picks by looking.
 
 ## 它解决什么
 
-模型自己判断「好看」不可靠，而且它看不到自己做出来的画面。常见的三种失败：
+模型自己判断「好看」不可靠，而且它看不到自己做出来的画面。常见的四种失败：
 
 1. 凭印象设计，做出来是各家产品的平均值。
-2. 参考找错了类别：拿获奖的展示型网站，去指导一个每天要用几小时的工具。
-3. 只做了首屏，最常用的那一屏没画，放的还是假内容。
+2. 只在本行业里找参考。同类产品互相参照，结果谁都不出众。
+3. 参考够格，做出来却只是骨架：排了版，没有配色系统、材质、动效和组件状态，看着像半成品。
+4. 只做了首屏，最常用的那一屏没画，放的还是假内容。
 
-本技能规定了七步：定题、调研、提炼、出方向、自查、让人选、定稿。重点是三条：参考要对口；每个方向都画最常用的那一屏并放真实内容；用 HTML 给人看，不用文字描述风格。
+本技能规定了八步：定题、调研、拆技法、找隐喻定方向、做成品、自查、让人选、定稿。重点是四条：
+
+- **参考要顶尖，要跨行业。**至少三分之二来自 Awwwards、FWA、CSS Design Awards、Apple Design Award、红点、iF 这类评选，或者公认的顶尖工作室，至少覆盖 3 个行业；看了觉得一般的直接剔除。
+- **借技法，不借外观。**每个方向都要有产品自己的隐喻。
+- **做到成品级。**主视觉、颜色和字体系统、材质与光影、动效编排、带全部状态的组件套件、真实内容，一样都不能少。一个方向一个单文件 HTML，加一个总览页；先做一个给人验收质量，再铺开其余的。
+- **守住屏幕类型的底线。**工作界面的正文要守可读性，其余都可以推翻。
 
 ## 照着某个网站做
 
 用户点名「照着这个站做」时，技能不做副本，而是走拆解流程：量出对方的配色、字号、间距和动效，拆出技法，写成手法卡，再用自己产品的隐喻从零重建，最后做差异自查。理由有两个：别人的代码、素材和文案有著作权，外观做到能被认错还可能构成不正当竞争；而且副本永远是别人的风格。详见 `skills/design-scout/references/deconstruct.md`。
-
-```bash
-node skills/design-scout/scripts/extract.mjs https://example.com --out ref     # 需要 Playwright
-node skills/design-scout/scripts/diffcheck.mjs ref/report.json ours/report.json
-```
 
 ## 安装
 
@@ -40,26 +41,31 @@ node scripts/install.mjs --dry-run  # 只看会做什么
 
 对代理说：「用 design-scout 给这个产品的写作页出几个设计方向。」
 
-代理会先问清或推断产品类别和屏幕类型，然后联网找参考，最后交付一个 HTML 文件。检查脚本可以单独跑：
+代理会先问清或推断产品类别、屏幕类型和底线，然后联网找顶尖参考，最后交付一个目录：`index.html` 总览，加上每个方向一个 `direction-x.html` 成品。
 
 ```bash
-node skills/design-scout/scripts/audit.mjs directions.html
+node skills/design-scout/scripts/audit.mjs index.html          # 总览页：定题、方向数量、至少 10 个来源、占位文字、外部资源
+node skills/design-scout/scripts/audit.mjs direction-a.html    # 方向文件：完成度检查（主视觉、组件页、状态、颜色变量、字号、动效、交互状态……）
+node skills/design-scout/scripts/motion.mjs direction-a.html --click '#ritual' --out frames   # 逐帧录动效，拼成一张帧序列图（需要 Playwright）
+node skills/design-scout/scripts/extract.mjs https://example.com --out ref                   # 量参考站的设计参数（需要 Playwright）
+node skills/design-scout/scripts/diffcheck.mjs ref/report.json ours/report.json             # 差异自查
 ```
-
-它检查：有没有外部资源、方向数量、每个方向有没有最常用的那一屏和第二屏、正文对比度、占位文字、调研来源、有动效时有没有照顾「减少动态效果」设置。
 
 ## 目录
 
 ```
 skills/design-scout/
-  SKILL.md                        入口：七步流程和八条硬规则
-  references/brief.md             定题：产品类别和五种屏幕类型
-  references/sources.md           按屏幕类型去哪找参考，每个参考记什么
+  SKILL.md                        入口：八步流程和十条硬规则
+  references/brief.md             定题：产品类别、五种屏幕类型和各自的底线
+  references/sources.md           去哪找顶尖参考，怎么跨行业，怎么筛，每个参考记什么
+  references/deconstruct.md       拆技法；照着某个站做时的重建流程
   references/dimensions.md        一个好设计由哪 19 个维度决定
-  references/directions-spec.md   方向 HTML 的内容和技术要求
-  references/deconstruct.md       照着某个站做时的拆解与重建流程
-  templates/directions.html       可以直接改的模板（自带一个例子）
-  scripts/audit.mjs               检查脚本
+  references/fidelity.md          成品级标准：骨架感的八个症状、每个方向必须有的十样东西
+  references/directions-spec.md   总览页和方向文件怎么组织
+  templates/directions.html       总览页模板
+  templates/direction.html        方向文件模板（结构和全部检查标记）
+  scripts/audit.mjs               检查脚本入口（audit-lib.mjs、audit-fidelity.mjs）
+  scripts/motion.mjs              逐帧录动效（需要 Playwright）
   scripts/extract.mjs             量参考站的设计参数（需要 Playwright）
   scripts/diffcheck.mjs           差异自查
 rules/AGENTS.md                   可选的常驻规则
@@ -69,7 +75,8 @@ scripts/install.mjs               安装脚本
 ## 局限
 
 - 代理需要能联网，最好能截图。不能截图时它只能读页面内容，会在交付里说明。
-- 检查脚本查不了好不好看，也查不了方向之间是不是真的拉开了。这两样靠人看。
+- 完成度检查只能证明「该有的都有」，证明不了好看；方向之间是不是真的拉开了也要靠人看。
+- 有些顶尖站有防机器人页面，脚本会停下，不会设法绕过。
 - `references/sources.md` 里的网站名单会变，以实际能打开的为准。
 
 ## 许可
